@@ -1,4 +1,4 @@
-/// Reduced-motion preference synced from the OS on summon, show, and focus.
+/// Reduced-motion preference synced from the OS on summon, show, and focus, and the Instant Open setting.
 namespace switchblade
 
 /// Read the OS Reduce Motion setting on a live summon so changes apply without a relaunch.
@@ -10,4 +10,17 @@ priv fn app_refresh_reduced_motion(mut st: LauncherState) needs { System } {
         st.panel.reduced_motion = reduced
         st.dirty = true
     }
+}
+
+/// Settings › Appearance › Instant Open. Every later show reads the saved value, so nothing is pushed now.
+priv fn app_toggle_instant_open(mut st: LauncherState, host: HostHandle, now_ns: u64) needs { AppServices } {
+    st.overrides.instant_open = !st.overrides.instant_open
+    st.overrides.instant_open_set = true
+    app_commit_override_toggle(mut st, host, st.overrides.instant_open, "Instant Open on", "Instant Open off", now_ns)
+}
+
+/// Whether this show skips the macOS host's opening fade and lift. Motion inside the panel keeps
+/// following `st.panel.reduced_motion` alone.
+priv fn app_opens_instantly(st: LauncherState) -> bool {
+    st.overrides.instant_open && st.platform.is_macos()
 }

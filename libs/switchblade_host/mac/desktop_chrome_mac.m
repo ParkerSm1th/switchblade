@@ -671,10 +671,11 @@ void desktop_cancel_summon_motion(NSWindow *win, bool reset_alpha) {
     }
 }
 
-void desktop_begin_summon_lift(SwitchbladeDesktop *d, NSWindow *win) {
+// Shows `win` with a short fade and lift, or at once when `instant` (Instant Open) or Reduce Motion is on.
+void desktop_begin_summon_lift(SwitchbladeDesktop *d, NSWindow *win, bool instant) {
     if (!d || d->headless || !win) return;
     uint64_t gen = ++d->summon_gen;
-    if ([[NSWorkspace sharedWorkspace] accessibilityDisplayShouldReduceMotion]) {
+    if (instant || [[NSWorkspace sharedWorkspace] accessibilityDisplayShouldReduceMotion]) {
         desktop_cancel_summon_motion(win, true);
         return;
     }

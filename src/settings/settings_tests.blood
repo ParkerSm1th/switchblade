@@ -38,25 +38,25 @@ priv fn st_snapshot(query: str, accent: AccentPreset, ax: bool) -> SettingsSnaps
 
 test "settings list Appearance, General, Hotkeys, Clipboard, Extensions, OpenCode, Permissions, Updates and Labs as tabs at rest and search every tab while a query filters them" {
     let rows = st_rows("")
-    assert rows.len() == SETTING_ROW_COUNT && SETTING_ROW_COUNT == 45
+    assert rows.len() == SETTING_ROW_COUNT && SETTING_ROW_COUNT == 46
     assert SettingRow.ClipRetention.title() == "Retention"
     assert rows[0] == SettingRow.LoginItem && rows[1] == SettingRow.DockIcon && rows[2] == SettingRow.MenuBarIcon
     assert rows[3] == SettingRow.MeetingNotifications && rows[4] == SettingRow.SnippetsAutoExpand && rows[5] == SettingRow.LabsInlineGhost
     assert rows[6] == SettingRow.ScreenShare && rows[7] == SettingRow.CmdTabSwitcher && rows[8] == SettingRow.Hyperkey && rows[9] == SettingRow.WindowGaps
     assert rows[10] == SettingRow.Aliases && rows[11] == SettingRow.FallbackCommands && rows[12] == SettingRow.ImportLauncher
     assert rows[13] == SettingRow.Appearance && rows[14] == SettingRow.Accent && rows[15] == SettingRow.AppIcon && rows[16] == SettingRow.UiScale
-    assert rows[17] == SettingRow.LabsFocusedSearch && rows[18] == SettingRow.Glass && rows[19] == SettingRow.Widgets && rows[20] == SettingRow.LabsHideRowTypes
-    assert rows[21] == SettingRow.SummonHotkey
-    assert rows[22] == SettingRow.ClipboardHistory && rows[23] == SettingRow.ClipRetention && rows[26] == SettingRow.ClipIgnoredApps && rows[27] == SettingRow.ClipIgnoredPatterns && rows[28] == SettingRow.LinkPreviews
-    assert rows[29] == SettingRow.ClipInSearch
-    assert rows[30] == SettingRow.ExtensionsFolder
-    assert rows[31] == SettingRow.OpenCodeUrl && rows[32] == SettingRow.OpenCodePassword && rows[33] == SettingRow.OpenCodeCliHint && rows[34] == SettingRow.AiCommandsModel
-    assert rows[37] == SettingRow.Calendar && rows[38] == SettingRow.Contacts && rows[40] == SettingRow.CheckUpdates && rows[41] == SettingRow.SendFeedback
-    assert rows[42] == SettingRow.LabsExpandMotion && rows[43] == SettingRow.GlassKnobs && rows[44] == SettingRow.LabsGifMode
+    assert rows[17] == SettingRow.LabsFocusedSearch && rows[18] == SettingRow.Glass && rows[19] == SettingRow.Widgets && rows[20] == SettingRow.LabsHideRowTypes && rows[21] == SettingRow.InstantOpen
+    assert rows[22] == SettingRow.SummonHotkey
+    assert rows[23] == SettingRow.ClipboardHistory && rows[24] == SettingRow.ClipRetention && rows[27] == SettingRow.ClipIgnoredApps && rows[28] == SettingRow.ClipIgnoredPatterns && rows[29] == SettingRow.LinkPreviews
+    assert rows[30] == SettingRow.ClipInSearch
+    assert rows[31] == SettingRow.ExtensionsFolder
+    assert rows[32] == SettingRow.OpenCodeUrl && rows[33] == SettingRow.OpenCodePassword && rows[34] == SettingRow.OpenCodeCliHint && rows[35] == SettingRow.AiCommandsModel
+    assert rows[38] == SettingRow.Calendar && rows[39] == SettingRow.Contacts && rows[41] == SettingRow.CheckUpdates && rows[42] == SettingRow.SendFeedback
+    assert rows[43] == SettingRow.LabsExpandMotion && rows[44] == SettingRow.GlassKnobs && rows[45] == SettingRow.LabsGifMode
     let secs = settings_sections_for(Platform.MacOS)
     assert secs.len() == 9
     let want_titles: Vec<str> = ["General", "Appearance", "Hotkeys", "Clipboard", "Extensions", "OpenCode", "Permissions", "Updates", "Labs"]
-    let want_counts: Vec<u64> = [13, 8, 1, 8, 1, 4, 4, 3, 3]
+    let want_counts: Vec<u64> = [13, 9, 1, 8, 1, 4, 4, 3, 3]
     let first_row: u64 = 0
     for si: u64 in 0..secs.len() {
         let tab_rows = settings_active_rows(secs[si], "", Platform.MacOS)
@@ -102,7 +102,7 @@ test "settings list Appearance, General, Hotkeys, Clipboard, Extensions, OpenCod
     assert labs.len() == 3 && labs[0] == SettingRow.LabsExpandMotion && labs[1] == SettingRow.GlassKnobs && labs[2] == SettingRow.LabsGifMode
     assert st_rows("focused")[0] == SettingRow.LabsFocusedSearch
     assert st_rows("spring")[0] == SettingRow.LabsExpandMotion
-    assert st_rows("instant")[0] == SettingRow.LabsExpandMotion
+    assert st_rows("instant") == [SettingRow.InstantOpen, SettingRow.LabsExpandMotion]
     assert st_rows("noise")[0] == SettingRow.LabsHideRowTypes
     assert st_rows("ghost")[0] == SettingRow.LabsInlineGhost
     assert st_rows("gif")[0] == SettingRow.LabsGifMode && st_rows("meme")[0] == SettingRow.LabsGifMode

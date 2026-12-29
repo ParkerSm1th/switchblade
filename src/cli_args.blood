@@ -69,6 +69,8 @@ pub struct CliOptions {
     pub proof_confetti_seed: u64 = CONFETTI_DEMO_SEED
     /// `--reduced-motion`: proof with Reduce Motion on (demo or headless proofs only).
     pub proof_reduced_motion: bool = false
+    /// `--instant-open`: turn on Settings › Appearance › Instant Open (demo or headless proofs only).
+    pub proof_instant_open: bool = false
     /// `--onboarding`: open the first-run walkthrough; `--onboarding-step N` opens it on page N (1-based).
     pub onboarding: bool = false
     pub onboarding_step: u64 = 0
@@ -171,6 +173,7 @@ proofs (synthetic data only):
   --headless-confetti MS       draw Confetti's Flood frozen MS milliseconds in
   --confetti-seed N            the Flood's random seed (default: the demo seed)
   --reduced-motion             proof with Reduce Motion on (Confetti's still drips)
+  --instant-open               turn on Instant Open, which skips the macOS opening animation
   --png-main PNG, --sheet      extra headless captures
 
 diagnostics (print and exit):
@@ -268,6 +271,7 @@ pub fn parse_cli(args: Vec<str>) -> CliOptions {
         else if a == "--lab-gif" { opts.proof_lab_gif = true }
         else if a == "--blood" { opts.proof_blood = true }
         else if a == "--reduced-motion" { opts.proof_reduced_motion = true }
+        else if a == "--instant-open" { opts.proof_instant_open = true }
         else if a == "--headless-confetti" {
             opts.proof_confetti_ms = .Some(std.num.min(std.num.parse_u64(args[i + 1]) ?? 0, 60000).to_u32())
             i = i + 1

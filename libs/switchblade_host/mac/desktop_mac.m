@@ -269,7 +269,7 @@ uint64_t switchblade_mac_on_set_visible(uint64_t host, uint64_t visible) {
                 win.level = NSStatusWindowLevel;
                 if (!was_vis || !win.isVisible) {
                     position_panel_on_active_screen(d);
-                    desktop_begin_summon_lift(d, win);
+                    desktop_begin_summon_lift(d, win, (visible & SWITCHBLADE_SHOW_INSTANT) != 0uLL);
                 } else {
                     desktop_cancel_summon_motion(win, true);
                 }

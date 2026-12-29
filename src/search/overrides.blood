@@ -133,6 +133,9 @@ pub struct OverrideStore {
     pub window_gaps_pt: u64 = 0
     /// Keep the panel out of screen shares and recordings (`NSWindowSharingNone`).
     pub screen_share_private: bool = false
+    /// Skip the native opening fade and lift when the macOS panel shows (`IO` row; defaults to false).
+    pub instant_open: bool = false
+    pub instant_open_set: bool = false
     /// Download and install signed release updates automatically when idle.
     pub auto_updates: bool = true
     pub auto_updates_set: bool = false

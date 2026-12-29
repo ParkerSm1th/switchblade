@@ -5,6 +5,7 @@ namespace switchblade
 /// Floating panel lifecycle, rendering, glass knobs, IME, confetti overlay, measurement, and icon-path ops.
 pub service Panel {
     fn set_visible(host: HostHandle, visible: bool)
+    fn show_instantly(host: HostHandle)
     fn set_height(host: HostHandle, h_pt: u64, sync_tx: bool)
     fn poll(host: HostHandle, wait_ms: u64, mut ev_buf: [ui.HostEvent]) -> u64
     fn should_suppress_blur(host: HostHandle) -> bool
@@ -33,6 +34,10 @@ pub service Panel {
 pub layer Panel.Live: Panel needs { ui.WindowHost, switchblade_host.DesktopHost } {
     fn set_visible(host: HostHandle, visible: bool) {
         host_set_visible_raw(host.raw, visible)
+    }
+
+    fn show_instantly(host: HostHandle) {
+        host_show_raw(host.raw, switchblade_host.SHOW_VISIBLE | switchblade_host.SHOW_INSTANT)
     }
 
     fn set_height(host: HostHandle, h_pt: u64, sync_tx: bool) {

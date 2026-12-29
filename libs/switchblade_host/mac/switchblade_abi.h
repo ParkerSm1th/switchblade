@@ -173,6 +173,11 @@ _Static_assert(offsetof(ConfettiUniforms, field_dv) == 76, "ConfettiUniforms.fie
 #define SWITCHBLADE_TICK_CAMERA_FRAME 2
 #define SWITCHBLADE_TICK_ANIMATION    3
 
+// Bits of the `visible` word for switchblade_mac_on_set_visible; 0 hides. INSTANT accompanies
+// VISIBLE to skip the opening fade and lift on macOS.
+#define SWITCHBLADE_SHOW_VISIBLE 1u
+#define SWITCHBLADE_SHOW_INSTANT 2u
+
 // External texture slot in libs/ui: slot 1 for Camera Mirror.
 #define SWITCHBLADE_CAMERA_EXTERNAL_SLOT  1u
 

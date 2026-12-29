@@ -6,7 +6,11 @@ namespace switchblade
 priv fn app_show_panel(mut st: LauncherState, host: HostHandle) needs { AppServices, std.sys.Clock } {
     app_refresh_reduced_motion(mut st)
     FocusRetry.arm(mut st.panel.focus_retry, st.is_live() && focus_retry_supported(st.platform), std.sys.Clock.now())
-    host_set_visible(host, true)
+    if app_opens_instantly(st) {
+        host_show_instantly(host)
+    } else {
+        host_set_visible(host, true)
+    }
 }
 
 /// Whether the current show still owes its focus check: focus loss waits for it (a `Blur` is

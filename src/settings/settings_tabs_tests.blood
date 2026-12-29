@@ -200,7 +200,7 @@ test "every setting row sits under exactly one tab on each platform and is found
                 assert homes == 0
             }
         }
-        assert reachable == (if p.is_linux() { 27 } else { 45 })
+        assert reachable == (if p.is_linux() { 27 } else { 46 })
         assert reachable == settings_visible_rows_for("", p).len()
     }
 }
@@ -465,7 +465,7 @@ test "the Widgets row opens the Widgets view and Esc or the back chevron returns
             let st = tabs_state(Platform.MacOS)
             st.panel.settings.tab = SettingsSection.Appearance
             let rows = settings_state_rows(st)
-            assert rows.len() == 8 && rows[6] == SettingRow.Widgets && settings_enter_label(SettingRow.Widgets) == "Open"
+            assert rows.len() == 9 && rows[6] == SettingRow.Widgets && settings_enter_label(SettingRow.Widgets) == "Open"
             assert !SettingRow.Widgets.cycles() && SettingRow.Widgets.support().supports(Platform.Linux)
             assert settings_snapshot(st).widgets == "3 enabled"
             assert settings_widgets_label(WidgetConfig { slots: [] }) == "Off"

@@ -42,6 +42,11 @@ pub const WIN_OP_CLOSE: u64 = 2
 pub const WIN_OP_MINIMIZE: u64 = 3
 pub const WIN_OP_QUIT: u64 = 4u64
 
+/// Bits for the `visible` word of `DesktopHost.on_set_visible` (mirrors `SWITCHBLADE_SHOW_*`).
+/// `SHOW_INSTANT` accompanies `SHOW_VISIBLE` to skip the macOS opening fade and lift.
+pub const SHOW_VISIBLE: u64 = 1
+pub const SHOW_INSTANT: u64 = 2
+
 /// Bluetooth device operations for `DesktopHost.bluetooth_action` (mirrors `SWITCHBLADE_BT_OP_*`).
 pub const BT_OP_CONNECT: u64 = 1
 pub const BT_OP_DISCONNECT: u64 = 2
@@ -127,6 +132,7 @@ pub extern service DesktopHost {
     /// Attaches Switchblade's panel placement, blur guards, AX snapshot and headless CLI to `host` (`corner_radius_q4` in 1/16-pt Q4 units).
     fn attach_panel(host: u64, corner_radius_q4: u64, start_hidden: u64) -> u64 = "switchblade_mac_attach_panel"
     /// Runs before/after `ui.WindowHost.set_visible`: active-screen placement, AX capture, camera/QL/knobs teardown.
+    /// `visible` is 0 to hide, `SHOW_VISIBLE` to show, plus `SHOW_INSTANT` to show without the opening effect.
     fn on_set_visible(host: u64, visible: u64) -> u64 = "switchblade_mac_on_set_visible"
     /// Resizes the panel window height to `h_pt` (clamped 56..460), keeping the top edge pinned.
     fn set_panel_height(host: u64, h_pt: u64, sync_tx: u64) -> u64 = "switchblade_mac_set_panel_height"

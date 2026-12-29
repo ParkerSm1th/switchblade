@@ -76,6 +76,7 @@ settings to follow you, but read the diff before you commit, and know which rows
 | `XE` | Switched-off extension packs and commands | Yes |
 | `FB` | Fallback commands, in order | Yes |
 | `S` | Screen-share privacy | Yes |
+| `IO` | Instant Open (skip the opening animation) | Yes between Macs (macOS only; other systems keep the row and ignore it) |
 | `U` | Auto-updates | Machine-specific (a shared Mac may want this on) |
 | `V`, `CS`, `LP`, `R`, `M`, `E` | Clipboard enabled, clipboard in Root search, link previews, retention, max items, Return action | Yes |
 | `F`, `L`, `T`, `G`, `GM` | Labs toggles (including GIF mode) | Yes |

@@ -88,6 +88,7 @@ layer PageClipboard: switchblade.Clipboard needs { Browser } {
 
 layer PagePanel: switchblade.Panel needs { Browser } {
     fn set_visible(_host: switchblade.HostHandle, _visible: bool) {}
+    fn show_instantly(_host: switchblade.HostHandle) {}
     fn set_height(_host: switchblade.HostHandle, h_pt: u64, _sync_tx: bool) { Browser.height(h_pt.to_f32()) }
     fn poll(_host: switchblade.HostHandle, _wait_ms: u64, mut ev_buf: [ui.HostEvent]) -> u64 { Browser.poll(mut ev_buf).to_u64() }
     fn should_suppress_blur(_host: switchblade.HostHandle) -> bool { true }

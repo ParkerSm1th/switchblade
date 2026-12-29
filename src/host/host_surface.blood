@@ -294,18 +294,27 @@ pub fn host_open_panel(w: u64, h: u64, radius_q4: u64, launch: PanelLaunch) -> O
 /// Raw show/hide ordering shared by `host_open_panel` and `Panel.Live`.
 priv fn host_set_visible_raw(raw: u64, visible: bool) needs { ui.WindowHost, switchblade_host.DesktopHost } {
     if visible {
-        let _ = switchblade_host.DesktopHost.on_set_visible(raw, 1)
-        let _ = ui.WindowHost.set_visible(raw, 1)
+        host_show_raw(raw, switchblade_host.SHOW_VISIBLE)
     } else {
         let _ = ui.WindowHost.set_visible(raw, 0)
         let _ = switchblade_host.DesktopHost.on_set_visible(raw, 0)
     }
 }
 
+priv fn host_show_raw(raw: u64, bits: u64) needs { ui.WindowHost, switchblade_host.DesktopHost } {
+    let _ = switchblade_host.DesktopHost.on_set_visible(raw, bits)
+    let _ = ui.WindowHost.set_visible(raw, 1)
+}
+
 /// Show or hide the panel. Showing captures the previous frontmost app and places the panel on the
 /// active cursor screen before AppKit orders it front; hiding runs the teardown after AppKit hides it.
 priv fn host_set_visible(host: HostHandle, visible: bool) needs { Panel } {
     Panel.set_visible(host, visible)
+}
+
+/// Show the panel as `host_set_visible(host, true)` does, without the native opening effect.
+priv fn host_show_instantly(host: HostHandle) needs { Panel } {
+    Panel.show_instantly(host)
 }
 
 /// Resize the floating panel height in points (56..460) while keeping its top edge pinned.

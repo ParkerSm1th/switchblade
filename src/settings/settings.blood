@@ -4,9 +4,9 @@
 namespace switchblade
 
 @derive(Eq, Copy)
-pub enum SettingRow { LoginItem, DockIcon, MenuBarIcon, MeetingNotifications, SnippetsAutoExpand, LabsInlineGhost, ScreenShare, CmdTabSwitcher, Hyperkey, WindowGaps, Aliases, FallbackCommands, ImportLauncher, Appearance, Accent, AppIcon, UiScale, LabsFocusedSearch, Glass, Widgets, LabsHideRowTypes, SummonHotkey, ClipboardHistory, ClipRetention, ClipMaxItems, ClipEnterAction, ClipIgnoredApps, ClipIgnoredPatterns, LinkPreviews, ClipInSearch, ExtensionsFolder, OpenCodeUrl, OpenCodePassword, OpenCodeCliHint, AiCommandsModel, Accessibility, Camera, Calendar, Contacts, AutoUpdates, CheckUpdates, SendFeedback, LabsExpandMotion, GlassKnobs, LabsGifMode }
+pub enum SettingRow { LoginItem, DockIcon, MenuBarIcon, MeetingNotifications, SnippetsAutoExpand, LabsInlineGhost, ScreenShare, CmdTabSwitcher, Hyperkey, WindowGaps, Aliases, FallbackCommands, ImportLauncher, Appearance, Accent, AppIcon, UiScale, LabsFocusedSearch, Glass, Widgets, LabsHideRowTypes, InstantOpen, SummonHotkey, ClipboardHistory, ClipRetention, ClipMaxItems, ClipEnterAction, ClipIgnoredApps, ClipIgnoredPatterns, LinkPreviews, ClipInSearch, ExtensionsFolder, OpenCodeUrl, OpenCodePassword, OpenCodeCliHint, AiCommandsModel, Accessibility, Camera, Calendar, Contacts, AutoUpdates, CheckUpdates, SendFeedback, LabsExpandMotion, GlassKnobs, LabsGifMode }
 
-priv const SETTING_ROW_COUNT: u64 = 45
+priv const SETTING_ROW_COUNT: u64 = 46
 
 pub struct SettingMeta {
     pub row: SettingRow
@@ -65,6 +65,7 @@ pub fn SettingRow.meta(r: SettingRow) -> SettingMeta {
         .SendFeedback => SettingMeta { row: SettingRow.SendFeedback, support: PlatformSupport.All, slug: "send_feedback", title: "Send Feedback", symbol: "bubble.left.and.text.bubble.right", section: SettingsSection.Updates, keywords: "feedback bug report issue github support updates", linux_keywords: "", cycles: false }
         .LabsExpandMotion => SettingMeta { row: SettingRow.LabsExpandMotion, support: PlatformSupport.All, slug: "labs_expand_motion", title: "Expand Motion", symbol: "arrow.up.and.down.circle", section: SettingsSection.Labs, keywords: "labs experiment animate height spring instant jump morph", linux_keywords: "", cycles: true }
         .LabsHideRowTypes => SettingMeta { row: SettingRow.LabsHideRowTypes, support: PlatformSupport.All, slug: "labs_hide_row_types", title: "Hide Row Types", symbol: "eye.slash.circle", section: SettingsSection.Appearance, keywords: "appearance noise labels application command minimal", linux_keywords: "", cycles: false }
+        .InstantOpen => SettingMeta { row: SettingRow.InstantOpen, support: PlatformSupport.MacOnly, slug: "instant_open", title: "Instant Open", symbol: "bolt", section: SettingsSection.Appearance, keywords: "instant instantly open opening summon show no animation animations animate disable reduce reduced motion fade lift transition appearance", linux_keywords: "", cycles: false }
         .LabsInlineGhost => SettingMeta { row: SettingRow.LabsInlineGhost, support: PlatformSupport.All, slug: "labs_inline_ghost", title: "Inline Autocomplete", symbol: "arrow.right.to.line", section: SettingsSection.General, keywords: "general ghost cursor tab completion preview autocomplete", linux_keywords: "", cycles: false }
         .LabsGifMode => SettingMeta { row: SettingRow.LabsGifMode, support: PlatformSupport.All, slug: "labs_gif_mode", title: "GIF Mode", symbol: "play.rectangle.on.rectangle", section: SettingsSection.Labs, keywords: "labs experiment gif gifs animated meme reaction convert video", linux_keywords: "", cycles: false }
     }
@@ -77,12 +78,12 @@ pub fn SettingRow.from_ix(i: u64) -> SettingRow {
         8 => .Hyperkey, 9 => .WindowGaps, 10 => .Aliases, 11 => .FallbackCommands
         12 => .ImportLauncher, 13 => .Appearance, 14 => .Accent, 15 => .AppIcon
         16 => .UiScale, 17 => .LabsFocusedSearch, 18 => .Glass, 19 => .Widgets
-        20 => .LabsHideRowTypes, 21 => .SummonHotkey, 22 => .ClipboardHistory, 23 => .ClipRetention
-        24 => .ClipMaxItems, 25 => .ClipEnterAction, 26 => .ClipIgnoredApps, 27 => .ClipIgnoredPatterns
-        28 => .LinkPreviews, 29 => .ClipInSearch, 30 => .ExtensionsFolder, 31 => .OpenCodeUrl
-        32 => .OpenCodePassword, 33 => .OpenCodeCliHint, 34 => .AiCommandsModel, 35 => .Accessibility
-        36 => .Camera, 37 => .Calendar, 38 => .Contacts, 39 => .AutoUpdates
-        40 => .CheckUpdates, 41 => .SendFeedback, 42 => .LabsExpandMotion, 43 => .GlassKnobs
+        20 => .LabsHideRowTypes, 21 => .InstantOpen, 22 => .SummonHotkey, 23 => .ClipboardHistory, 24 => .ClipRetention
+        25 => .ClipMaxItems, 26 => .ClipEnterAction, 27 => .ClipIgnoredApps, 28 => .ClipIgnoredPatterns
+        29 => .LinkPreviews, 30 => .ClipInSearch, 31 => .ExtensionsFolder, 32 => .OpenCodeUrl
+        33 => .OpenCodePassword, 34 => .OpenCodeCliHint, 35 => .AiCommandsModel, 36 => .Accessibility
+        37 => .Camera, 38 => .Calendar, 39 => .Contacts, 40 => .AutoUpdates
+        41 => .CheckUpdates, 42 => .SendFeedback, 43 => .LabsExpandMotion, 44 => .GlassKnobs
         _ => .LabsGifMode
     }
 }
@@ -344,6 +345,7 @@ pub struct SettingsSnapshot {
     pub labs_focused_search: bool = false
     pub labs_expand_spring: bool = false
     pub labs_hide_row_types: bool = true
+    pub instant_open: bool = false
     pub labs_inline_ghost: bool = true
     pub labs_gif_mode: bool = false
     /// Settings › Extensions' pack and command rows, listed after `rows` (empty on every other tab).
@@ -433,6 +435,7 @@ priv fn settings_snapshot(st: LauncherState) -> SettingsSnapshot {
         labs_focused_search: st.overrides.labs_focused_search,
         labs_expand_spring: st.overrides.labs_expand_spring,
         labs_hide_row_types: st.overrides.labs_hide_row_types,
+        instant_open: st.overrides.instant_open,
         labs_inline_ghost: st.overrides.labs_inline_ghost,
         labs_gif_mode: st.overrides.labs_gif_mode,
         ext_rows: settings_ext_rows(st),
@@ -706,6 +709,7 @@ priv fn app_settings_activate(mut st: LauncherState, mut vs: LauncherViewState, 
             }
         }
         SettingRow.LabsHideRowTypes => app_toggle_labs_hide_row_types(mut st, host, now_ns)
+        SettingRow.InstantOpen => app_toggle_instant_open(mut st, host, now_ns)
         SettingRow.LabsInlineGhost => app_toggle_labs_inline_ghost(mut st, host, now_ns)
         SettingRow.LabsGifMode => app_toggle_labs_gif_mode(mut st, host, now_ns)
     }
